@@ -131,21 +131,16 @@ module top(
                 STOP: begin
                     case (phase)
                         2'd0: begin
-                            scl_out <= 1'b0;
-                            sda_out <= 1'b0; // Ensure SDA starts low
+                            scl_out <= 1'b1;  
+                            sda_out <= 1'b0; // put scl high and sda low
                             phase <= 2'd1;
                         end
                         2'd1: begin
-                            scl_out <= 1'b1; // Raise SCL high first
-                            sda_out <= 1'b0;
+                            scl_out <= 1'b1; 
+                            sda_out <= 1'b1; //raise high to stop
                             phase <= 2'd2;
                         end
                         2'd2: begin
-                            scl_out <= 1'b1;
-                            sda_out <= 1'b1;
-                            phase <= 2'd3;
-                        end
-                        2'd3: begin
                             phase <= 2'd0;
                             state <= IDLE;
                         end
